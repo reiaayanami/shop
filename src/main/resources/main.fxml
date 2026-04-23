@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.Controller" styleClass="root">
+
+    <top>
+        <HBox spacing="20" styleClass="header">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            <Label text="Система обліку продукції" styleClass="title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane styleClass="tabs">
+            <tabs>
+                <Tab text="Товари" closable="false">
+                    <BorderPane>
+                        <center>
+                            <TableView fx:id="productTable" styleClass="table">
+                                <placeholder>
+                                    <Label text="Товари відсутні"/>
+                                </placeholder>
+                            </TableView>
+                        </center>
+                        <right>
+                            <VBox spacing="12" styleClass="card">
+                                <Label text="Керування товарами" styleClass="card-title"/>
+                                <TextField fx:id="pName" promptText="Назва товару"/>
+                                <TextField fx:id="pWholesale" promptText="Гуртова ціна"/>
+                                <TextField fx:id="pRetail" promptText="Роздрібна ціна"/>
+                                <Button text="Додати" maxWidth="Infinity" styleClass="btn-primary" onAction="#addProduct"/>
+                                <Button text="Редагувати" maxWidth="Infinity" styleClass="btn-secondary" onAction="#editProduct"/>
+                                <Button text="Видалити" maxWidth="Infinity" styleClass="btn-danger" onAction="#deleteProduct"/>
+                            </VBox>
+                        </right>
+                    </BorderPane>
+                </Tab>
+
+                <Tab text="Покупці" closable="false">
+                    <BorderPane>
+                        <center>
+                            <TableView fx:id="buyerTable" styleClass="table">
+                                <placeholder>
+                                    <Label text="Список покупців порожній"/>
+                                </placeholder>
+                            </TableView>
+                        </center>
+                        <right>
+                            <VBox spacing="12" styleClass="card">
+                                <Label text="Керування покупцями" styleClass="card-title"/>
+                                <TextField fx:id="bPhone" promptText="Номер телефону"/>
+                                <TextField fx:id="bPerson" promptText="Контактна особа"/>
+                                <Button text="Додати" maxWidth="Infinity" styleClass="btn-primary" onAction="#addBuyer"/>
+                                <Button text="Редагувати" maxWidth="Infinity" styleClass="btn-secondary" onAction="#editBuyer"/>
+                                <Button text="Видалити" maxWidth="Infinity" styleClass="btn-danger" onAction="#deleteBuyer"/>
+                            </VBox>
+                        </right>
+                    </BorderPane>
+                </Tab>
+
+                <Tab text="Угоди" closable="false">
+                    <BorderPane>
+                        <center>
+                            <TableView fx:id="dealTable" styleClass="table">
+                                <placeholder>
+                                    <Label text="Угод ще не було"/>
+                                </placeholder>
+                            </TableView>
+                        </center>
+                        <right>
+                            <VBox spacing="12" styleClass="card">
+                                <Label text="Нова операція" styleClass="card-title"/>
+                                <ComboBox fx:id="productBox" promptText="Оберіть товар" maxWidth="Infinity"/>
+                                <ComboBox fx:id="buyerBox" promptText="Оберіть покупця" maxWidth="Infinity"/>
+                                <TextField fx:id="quantity" promptText="Кількість"/>
+                                <CheckBox fx:id="wholesale" text="Гуртовий продаж"/>
+                                <Button text="Оформити угоду" maxWidth="Infinity" styleClass="btn-primary" onAction="#addDeal"/>
+                            </VBox>
+                        </right>
+                    </BorderPane>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+
+</BorderPane>

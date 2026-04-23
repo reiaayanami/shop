@@ -1,0 +1,39 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #f0f2f5;
+}
+
+.header {
+    -fx-background-color: #4f46e5;
+    -fx-padding: 15;
+}
+
+.title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.card {
+    -fx-padding: 15;
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);
+}
+
+
+.table-row-cell:selected {
+    -fx-background-color: #4f46e5;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: white;
+}
+
+.table-cell:selected {
+    -fx-text-fill: white;
+}
+
+.btn-primary { -fx-background-color: #4f46e5; -fx-text-fill: white; -fx-background-radius: 5; }
+.btn-secondary { -fx-background-color: #10b981; -fx-text-fill: white; -fx-background-radius: 5; }
+.btn-danger { -fx-background-color: #ef4444; -fx-text-fill: white; -fx-background-radius: 5; }
